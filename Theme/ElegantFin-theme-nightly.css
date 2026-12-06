@@ -4254,15 +4254,15 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
         align-self: center;
         -webkit-justify-content: center;
         justify-content: center;
-        /* this collapses the section tabs expanded earlier than the default 100em max-width */
-        margin-top: calc(-1 * var(--appBarHeight));
+        margin-top: 0 !important;
         position: relative;
         width: auto;
+        overflow: visible;
+        z-index: 2;
     }
 
-    /* this reduces page top padding when section tabs are collapsed */
     .libraryPage:not(.noSecondaryNavPage) {
-        padding-top: calc(var(--appBarHeight) + 0.5em) !important;
+        padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
     }
 
     /* this fixes the header like on desktop on larger tablet screens */
@@ -4375,27 +4375,31 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 /* basic styling for the Media Bar Plugin - start
 for extended styling, use the add-on */
 
-.skinHeader {
-    z-index: 100;
-    overflow: visible;
+.skinHeader,
+.headerTabs,
+.sectionTabs,
+.emby-tab-button {
+    z-index: 200 !important;
+}
+
+.skinHeader,
+.sectionTabs {
+    overflow: visible !important;
 }
 
 .sectionTabs {
-    z-index: 2;
-    overflow: visible;
-}
-
-body:has(#slides-container) .sectionTabs {
     margin-top: 0 !important;
 }
 
-body:has(#slides-container) .libraryPage:not(.noSecondaryNavPage) {
+.libraryPage:not(.noSecondaryNavPage),
+.layout-tv .libraryPage:not(.noSecondaryNavPage) {
     padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
 }
 
 #slides-container {
-    top: calc(var(--appBarHeight) * 2) !important;
-    height: calc(var(--slideshow-height, 100dvh) - (var(--appBarHeight) * 2)) !important;
+    top: calc(var(--appBarHeight) * 2 + 1.5em) !important;
+    height: calc(var(--slideshow-height, 100dvh) - (var(--appBarHeight) * 2) - 1.5em) !important;
+    z-index: 0 !important;
 }
 
 .backdrop-overlay {
