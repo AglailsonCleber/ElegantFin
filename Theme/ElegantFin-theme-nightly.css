@@ -4376,7 +4376,45 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 for extended styling, use the add-on */
 
 #slides-container {
-    top: calc(-0.5 * var(--appBarHeight));
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: var(--slideshow-height, 100dvh);
+}
+
+@media (max-height: 60em) {
+    :root {
+        --slideshow-content-top: min(54vh, 30rem);
+    }
+}
+
+@media (max-width: 50em), (max-height: 45em) {
+    :root {
+        --slideshow-height: min(72dvh, 32rem);
+        --slideshow-content-top: min(48dvh, 24rem);
+    }
+}
+
+.libraryPage:has(#slides-container) .homeSectionsContainer {
+    margin-top: calc(var(--slideshow-content-top, 65vh) - var(--slideshow-page-offset, 0px) - (var(--appBarHeight) * 2) - 0.5em) !important;
+}
+
+@media (min-width: 75em) {
+    .libraryPage:has(#slides-container) .homeSectionsContainer {
+        margin-top: calc(var(--slideshow-content-top, 65vh) - var(--slideshow-page-offset, 0px) - var(--appBarHeight) - 0.5em) !important;
+    }
+
+    .layout-tv .libraryPage:has(#slides-container) .homeSectionsContainer {
+        margin-top: calc(var(--slideshow-content-top, 65vh) - var(--slideshow-page-offset, 0px) - (var(--appBarHeight) * 2) - 0.5em) !important;
+    }
+}
+
+@media (min-width: 100em) {
+    .layout-tv .libraryPage:has(#slides-container) .homeSectionsContainer {
+        margin-top: calc(var(--slideshow-content-top, 65vh) - var(--slideshow-page-offset, 0px) - var(--appBarHeight) - 0.5em) !important;
+    }
 }
 
 .backdrop-overlay {

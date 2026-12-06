@@ -43,13 +43,15 @@
 }
 
 #slides-container {
-    width: calc(100vw - (2 * var(--sidePadding)));
-    height: 62%;
-    top: calc(var(--appBarHeight) * 2 + 1.25em);
+    width: 100%;
+    max-width: 100%;
+    height: var(--slideshow-height, 100dvh);
+    top: 0;
+    right: 0;
     user-select: none;
     position: absolute;
-    left: var(--sidePadding);
-    overflow: visible;
+    left: 0;
+    overflow: hidden;
 }
 
 .slide {
@@ -177,25 +179,22 @@
     }
 }
 
-@media (min-width: 75em) {
-    #slides-container {
-        top: calc(var(--appBarHeight) + 1.25em);
-    }
-
-    .layout-tv #slides-container {
-        top: calc(var(--appBarHeight) * 2 + 1.25em);
+@media (max-height: 60em) {
+    :root {
+        --slideshow-content-top: min(54vh, 30rem);
     }
 }
 
-@media (min-width: 100em) {
-    .layout-tv #slides-container {
-        top: calc(var(--appBarHeight) + 1.25em);
+@media (max-width: 50em), (max-height: 45em) {
+    :root {
+        --slideshow-height: min(72dvh, 32rem);
+        --slideshow-content-top: min(48dvh, 24rem);
     }
 }
 
 @media only screen and (max-height: 767px) and (orientation: landscape) {
     #slides-container {
-        height: 57%;
+        height: var(--slideshow-height, min(70dvh, 32rem));
     }
 
     .logo-container {

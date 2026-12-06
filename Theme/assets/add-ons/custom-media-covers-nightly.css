@@ -148,14 +148,15 @@
     background-image: var(--urlSportsCover) !important;
 }
 
-[data-type="CollectionFolder"].card,
-[data-type="UserView"].card {
+[data-type="CollectionFolder"] .cardScalable,
+[data-type="UserView"] .cardScalable {
     container-type: inline-size;
 }
 
 [data-type="CollectionFolder"] .cardContent,
 [data-type="UserView"] .cardContent {
-    position: relative;
+    position: absolute;
+    inset: 0;
 }
 
 [data-type="CollectionFolder"] .cardContent::before,
