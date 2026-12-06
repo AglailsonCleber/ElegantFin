@@ -4377,42 +4377,16 @@ for extended styling, use the add-on */
 
 #slides-container {
     top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: 100%;
-    height: var(--slideshow-height, 100dvh);
-}
-
-#slides-container .slide-content,
-#slides-container.layout-marquee .slide-content,
-#slides-container.layout-plate .slide-content {
-    top: calc(var(--appBarHeight) + 2.75em) !important;
-    bottom: auto !important;
-    max-height: calc(100% - var(--appBarHeight) - 4.5em) !important;
 }
 
 @media (orientation: landscape) {
     #slides-container .slide-content,
     #slides-container.layout-marquee .slide-content,
     #slides-container.layout-plate .slide-content {
-        top: calc(var(--appBarHeight) + 6em) !important;
+        top: calc(var(--appBarHeight) + 18vh) !important;
         bottom: auto !important;
-        max-height: calc(100% - var(--appBarHeight) - 7.5em) !important;
+        max-height: calc(100% - var(--appBarHeight) - 20vh) !important;
     }
-}
-
-@media (max-width: 74.999em) {
-    #slides-container .slide-content,
-    #slides-container.layout-marquee .slide-content,
-    #slides-container.layout-plate .slide-content {
-        top: calc(var(--appBarHeight) * 2 + 0.75em) !important;
-        max-height: calc(100% - (var(--appBarHeight) * 2) - 2em) !important;
-    }
-}
-
-.libraryPage:has(#slides-container) .homeSectionsContainer {
-    margin-top: calc(var(--slideshow-content-top, 65vh) - var(--slideshow-page-offset, 0px) + 4em) !important;
 }
 
 .backdrop-overlay {

@@ -179,35 +179,13 @@
     }
 }
 
-#slides-container .slide-content,
-#slides-container.layout-marquee .slide-content,
-#slides-container.layout-plate .slide-content {
-    top: calc(var(--appBarHeight) + 2.75em) !important;
-    bottom: auto !important;
-    max-height: calc(100% - var(--appBarHeight) - 4.5em) !important;
-}
-
 @media (orientation: landscape) {
     #slides-container .slide-content,
     #slides-container.layout-marquee .slide-content,
     #slides-container.layout-plate .slide-content {
-        top: calc(var(--appBarHeight) + 6em) !important;
+        top: calc(var(--appBarHeight) + 18vh) !important;
         bottom: auto !important;
-        max-height: calc(100% - var(--appBarHeight) - 7.5em) !important;
-    }
-
-    .logo-container {
-        top: auto !important;
-        position: relative !important;
-    }
-}
-
-@media (max-width: 74.999em) {
-    #slides-container .slide-content,
-    #slides-container.layout-marquee .slide-content,
-    #slides-container.layout-plate .slide-content {
-        top: calc(var(--appBarHeight) * 2 + 0.75em) !important;
-        max-height: calc(100% - (var(--appBarHeight) * 2) - 2em) !important;
+        max-height: calc(100% - var(--appBarHeight) - 20vh) !important;
     }
 }
 
