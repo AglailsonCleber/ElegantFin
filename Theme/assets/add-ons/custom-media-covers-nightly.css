@@ -148,21 +148,28 @@
     background-image: var(--urlSportsCover) !important;
 }
 
-[data-type="CollectionFolder"] .cardScalable,
-[data-type="UserView"] .cardScalable {
-    container-type: inline-size;
-}
-
 [data-type="CollectionFolder"] .cardContent,
-[data-type="UserView"] .cardContent {
+[data-type="UserView"] .cardContent,
+[data-type="CollectionFolder"] .cardImageContainer,
+[data-type="UserView"] .cardImageContainer {
     position: absolute;
     inset: 0;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+[data-type="CollectionFolder"] .cardImage,
+[data-type="UserView"] .cardImage,
+[data-type="CollectionFolder"] canvas,
+[data-type="UserView"] canvas {
+    opacity: 0 !important;
 }
 
 [data-type="CollectionFolder"] .cardContent::before,
 [data-type="UserView"] .cardContent::before {
     display: -webkit-box;
-    font-size: clamp(0.8rem, 14cqi, 2em);
+    font-size: clamp(0.8rem, 2.4vw, 2em);
     inset: 8% 3% auto;
     line-height: 1.15;
     max-height: 84%;
@@ -177,7 +184,7 @@
 .layout-tv [data-type="UserView"]::before {
     align-content: center;
     display: grid;
-    font-size: clamp(0.8rem, 14cqi, 2em);
+    font-size: clamp(0.8rem, 2.4vw, 2em);
     inset: 0;
     max-height: 100%;
     overflow-wrap: anywhere;

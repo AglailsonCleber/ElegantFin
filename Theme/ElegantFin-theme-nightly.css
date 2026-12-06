@@ -4392,6 +4392,16 @@ for extended styling, use the add-on */
     max-height: calc(100% - var(--appBarHeight) - 4.5em) !important;
 }
 
+@media (orientation: landscape) {
+    #slides-container .slide-content,
+    #slides-container.layout-marquee .slide-content,
+    #slides-container.layout-plate .slide-content {
+        top: calc(var(--appBarHeight) + 6em) !important;
+        bottom: auto !important;
+        max-height: calc(100% - var(--appBarHeight) - 7.5em) !important;
+    }
+}
+
 @media (max-width: 74.999em) {
     #slides-container .slide-content,
     #slides-container.layout-marquee .slide-content,
