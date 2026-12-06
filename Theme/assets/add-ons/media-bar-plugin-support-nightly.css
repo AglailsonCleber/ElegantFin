@@ -45,8 +45,8 @@
 #slides-container {
     width: 100%;
     max-width: 100%;
-    height: var(--slideshow-height, 100dvh);
-    top: 0;
+    height: calc(var(--slideshow-height, 100dvh) - (var(--appBarHeight) * 2));
+    top: calc(var(--appBarHeight) * 2);
     right: 0;
     user-select: none;
     position: absolute;
@@ -176,16 +176,6 @@
 
     .play-button {
         order: 2;
-    }
-}
-
-@media (orientation: landscape) {
-    #slides-container .slide-content,
-    #slides-container.layout-marquee .slide-content,
-    #slides-container.layout-plate .slide-content {
-        top: calc(var(--appBarHeight) + 18vh) !important;
-        bottom: auto !important;
-        max-height: calc(100% - var(--appBarHeight) - 20vh) !important;
     }
 }
 

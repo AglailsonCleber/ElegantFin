@@ -4375,18 +4375,27 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 /* basic styling for the Media Bar Plugin - start
 for extended styling, use the add-on */
 
-#slides-container {
-    top: 0;
+.skinHeader {
+    z-index: 100;
+    overflow: visible;
 }
 
-@media (orientation: landscape) {
-    #slides-container .slide-content,
-    #slides-container.layout-marquee .slide-content,
-    #slides-container.layout-plate .slide-content {
-        top: calc(var(--appBarHeight) + 18vh) !important;
-        bottom: auto !important;
-        max-height: calc(100% - var(--appBarHeight) - 20vh) !important;
-    }
+.sectionTabs {
+    z-index: 2;
+    overflow: visible;
+}
+
+body:has(#slides-container) .sectionTabs {
+    margin-top: 0 !important;
+}
+
+body:has(#slides-container) .libraryPage:not(.noSecondaryNavPage) {
+    padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
+}
+
+#slides-container {
+    top: calc(var(--appBarHeight) * 2) !important;
+    height: calc(var(--slideshow-height, 100dvh) - (var(--appBarHeight) * 2)) !important;
 }
 
 .backdrop-overlay {
