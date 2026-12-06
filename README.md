@@ -2,16 +2,16 @@
 <img src="Theme/assets/img/banner.png?raw=true" alt="ElegantFin Theme for Jellyfin - Banner">
 
 <div align="center">
-  <a href="https://www.jsdelivr.com/package/gh/lscambo13/ElegantFin">
+  <a href="https://www.jsdelivr.com/package/gh/AglailsonCleber/ElegantFin">
     <img
-      src="https://img.shields.io/jsdelivr/gh/hm/lscambo13/ElegantFin?style=flat&logo=jsdelivr&logoColor=%23f65e34&label=jsDelivr%20Hits&labelColor=white&color=%23f65e34"
+      src="https://img.shields.io/jsdelivr/gh/hm/AglailsonCleber/ElegantFin?style=flat&logo=jsdelivr&logoColor=%23f65e34&label=jsDelivr%20Hits&labelColor=white&color=%23f65e34"
       alt="jsDelivr Requests"
     />
   </a>
   <br>
-  <a href="https://github.com/lscambo13/ElegantFin/stargazers">
+  <a href="https://github.com/AglailsonCleber/ElegantFin/stargazers">
     <img
-      src="https://img.shields.io/github/stars/lscambo13/ElegantFin?style=flat&logo=github&logoColor=%231f2328&label=GitHub%20Stars&labelColor=white&color=%231f2328"
+      src="https://img.shields.io/github/stars/AglailsonCleber/ElegantFin?style=flat&logo=github&logoColor=%231f2328&label=GitHub%20Stars&labelColor=white&color=%231f2328"
       alt="GitHub Repo stars"
     />
   </a>
@@ -22,6 +22,48 @@
 This is a Jellyfin theme inspired from Jellyseerr to improve the overall look and experience with various fixes to the UI/UX. It gives Jellyfin a fresh, modern look, and it aims to work on mobile, desktop, and TV, with just one import.
 
 #### **Author:** [lscambo13](https://github.com/lscambo13)
+
+#### **Fork:** [AglailsonCleber/ElegantFin](https://github.com/AglailsonCleber/ElegantFin), based on [lscambo13/ElegantFin](https://github.com/lscambo13/ElegantFin)
+
+This fork keeps the ElegantFin look and only corrects the layout so pages stay inside the screen. Jellyfin should import the files from this repository, not from `lscambo13/ElegantFin`. The CSS served to Jellyfin is built from the nightly sources, so the Settings footer reads **ElegantFin Nightly**. Versioned snapshots (`Theme/ElegantFin-theme-v26.09.05.css` and older) remain the original releases and are not the install files.
+
+What this fork changes:
+
+- Library cards take their width from the row they sit in, so a horizontal list scrolls inside the page instead of widening it.
+- Detail pages, titles, play buttons, login, dialogs, Up Next, lyrics, tables, and the home library buttons stay within the viewport.
+- [Custom Media Covers](custom-media-covers.md) keeps the artwork, blend, and 2:1 shape. The library title scales with the card.
+- The Jellyfin Enhanced add-on keeps TMDB reviews, Jellyseerr, and Elsewhere inside the detail page, and keeps the play button above the poster rating tags. The tag corner is left to the plugin.
+
+<hr>
+
+### 👇 Como instalar no Jellyfin
+
+Use um único campo de CSS personalizado. Apague qualquer `@import` de `lscambo13/ElegantFin` antes de colar o bloco. A ordem importa: tema, depois capas, depois Jellyfin Enhanced.
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
+@import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css");
+@import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/jellyfin-enhanced-latest-min.css");
+```
+
+O primeiro import é o tema e é obrigatório. O segundo só entra se você usa capas de biblioteca. O terceiro só entra se o plugin [Jellyfin Enhanced](https://github.com/n00bcodr/Jellyfin-Enhanced) está instalado. Os opcionais ficam depois do tema.
+
+**Para todos os usuários, no Jellyfin 10.11 ou mais novo:**
+
+1. Entre com uma conta de administrador.
+2. Abra o **Painel** (Dashboard), em Administração.
+3. Na barra lateral, abra **Identidade visual** (Branding).
+4. Em **CSS personalizado** (Custom CSS), apague o import antigo e cole o bloco acima.
+5. Clique em **Salvar**.
+6. No navegador, atualize com Ctrl+F5. No aplicativo, saia da conta e entre de novo.
+
+No Jellyfin 10.10 ou anterior, o mesmo campo fica em Painel → **Geral** → Branding → Custom CSS.
+
+**Só para o seu usuário:** Configurações → **Exibição** (Display) → Custom CSS → colar → Salvar. Se o servidor também tiver CSS, os dois são aplicados juntos. Não deixe o endereço do `lscambo13` em nenhum dos dois lugares.
+
+No Jellyfin 12, em Configurações → Exibição → Modo de exibição, use **Desktop (Legacy)** no computador ou **Mobile (Legacy)** no celular. A interface nova ainda não é suportada por completo.
+
+O jsDelivr pode levar alguns minutos para publicar um commit recém-enviado. Quando carregar, o rodapé das Configurações mostra `ElegantFin Nightly`.
 
 <hr>
 
@@ -101,30 +143,32 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 
 ### 👇 How to install/setup this theme?
 
-<b>Paste the following in Custom CSS code box:</b>
+Remove any previous `lscambo13/ElegantFin` import, then paste this in the Custom CSS box. The theme import is required. Keep the cover import only if you use library covers, and keep the Jellyfin Enhanced import only if that plugin is installed. Those two lines must stay after the theme. The Portuguese steps above use the same block.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
+@import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css");
+@import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/jellyfin-enhanced-latest-min.css");
 ```
 
 <details>
   <summary><i>Detailed steps for server-side implementation</i></summary>
  
-> 1. Open Dashboard from Administration tab in Settings.
-> 2. From the side bar, select the Branding tab if you are on Jellyfin 10.11 or above.
-> 3. Scroll down to find Custom CSS code box.
-> 4. Paste the custom css in Custom CSS code box.
-> 5. Click save
+> 1. Open Dashboard from the Administration section.
+> 2. On Jellyfin 10.11 or newer, open Branding in the side bar. On 10.10 or older, open General and find Branding.
+> 3. Scroll down to the Custom CSS box.
+> 4. Delete any `lscambo13/ElegantFin` import, then paste the block above.
+> 5. Click save, then hard-refresh the browser (Ctrl+F5) or sign out and back in on an app.
  
 </details>
 
 <details>
   <summary><i>Detailed steps for client-side implementation</i></summary>
  	
-> 1. Open Display tab in Settings.
-> 2. Scroll down to find Custom CSS code box.
-> 3. Paste the custom css in Custom CSS code box.
-> 4. Click save.
+> 1. Open the Display tab in user Settings.
+> 2. Scroll down to the Custom CSS box.
+> 3. Delete any `lscambo13/ElegantFin` import, then paste the block above.
+> 4. Click save, then hard-refresh. A server Custom CSS and this user Custom CSS are both applied, so do not leave the old import in either box.
 > 	
 </details>
 
@@ -391,7 +435,7 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 <details>
   <summary><i>16. Keep Jellyfin Enhanced sections inside the page</i></summary>
 
-> - Paste this after the theme, and after Custom Media Covers if you use that add-on. It keeps TMDB reviews, Jellyseerr rows and Elsewhere inside the detail page, and keeps the play button above the poster rating tags.
+> - The install block already includes this line. Add it only if you left it out. It must come after the theme, and after Custom Media Covers if you use that add-on. It keeps TMDB reviews, Jellyseerr rows and Elsewhere inside the detail page, and keeps the play button above the poster rating tags.
 >   ```css
 >   @import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/jellyfin-enhanced-latest-min.css");
 >   ```
@@ -414,8 +458,9 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 <details>
   <summary>1️⃣ - <i>How do I check which version of ElegantFin I am using?</i></summary>
  
-> - Check the version number at the bottom in the Settings screen.
-> - It should be something like `ElegantFin v26.YY.ZZ`.
+> - Check the text at the bottom of the Settings screen.
+> - This fork shows `ElegantFin Nightly`. The original theme shows `ElegantFin v26.YY.ZZ`.
+> - If the footer still names an old version, or the page still overflows, the browser or app is loading a cached CSS file or an old `lscambo13` import. Remove that import, save, and hard-refresh.
 > 
 > <img width="640" height="auto" alt="image" src="https://github.com/user-attachments/assets/c697f508-16db-4b1a-bfac-123decd943fa" />
  
@@ -464,9 +509,9 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 <details>
   <summary>6️⃣ - <i>How do I report bugs/issues?</i></summary>
  
-> - First check [issues](https://github.com/lscambo13/ElegantFin/issues?q=is%3Aissue) and [discussions](https://github.com/lscambo13/ElegantFin/discussions?discussions_q=) to see whether a similar issue has been reported already. If it exists, upvote and comment there to let me know.
+> - Layout bugs in this fork belong [here](https://github.com/AglailsonCleber/ElegantFin/issues/new/choose).
+> - Bugs and requests for the original theme stay on [lscambo13/ElegantFin](https://github.com/lscambo13/ElegantFin/issues?q=is%3Aissue) and its [discussions](https://github.com/lscambo13/ElegantFin/discussions?discussions_q=).
 > - Before reporting a bug, make sure the issue is not caused by a plugin. Temporarily disable your plugins, or remove any plugin add-on CSS, to see if the issue persists.
-> - Alternatively, create a new issue [here](https://github.com/lscambo13/ElegantFin/issues/new/choose).
  
 </details>
 
@@ -491,4 +536,4 @@ This is a hobby project. If it helped you, your support really means a lot.
 
 ### 🙏 Feedback Appreciated
 
-Please use the right template when creating an [issue](https://github.com/lscambo13/ElegantFin/issues/new/choose) to [report bugs](https://github.com/lscambo13/ElegantFin/issues/new?template=bug_report.md) or [provide suggestions](https://github.com/lscambo13/ElegantFin/issues/new?template=feature_request.md).
+Please use the right template when creating an [issue](https://github.com/AglailsonCleber/ElegantFin/issues/new/choose) to [report bugs](https://github.com/AglailsonCleber/ElegantFin/issues/new?template=bug_report.md) or [provide suggestions](https://github.com/AglailsonCleber/ElegantFin/issues/new?template=feature_request.md). Issues about the original theme, before these layout changes, still belong on [lscambo13/ElegantFin](https://github.com/lscambo13/ElegantFin/issues/new/choose).

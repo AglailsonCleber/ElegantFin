@@ -1,6 +1,8 @@
 # Contributing to ElegantFin
 
-Thank you for your interest in contributing to **ElegantFin**, a custom theme for the Jellyfin Web UI. To keep the project clean, maintainable, and compatible across devices, please follow these guidelines when contributing.
+Thank you for your interest in contributing to **ElegantFin**, a custom theme for the Jellyfin Web UI. This repository is the [AglailsonCleber/ElegantFin](https://github.com/AglailsonCleber/ElegantFin) fork of [lscambo13/ElegantFin](https://github.com/lscambo13/ElegantFin). Layout changes for this fork belong in `Theme/ElegantFin-theme-nightly.css` and the add-on `*-nightly.css` files. The `*-latest-min*.css` files that Jellyfin imports are built from those sources. Leave the versioned snapshots (`v26.09.05` and older) as the original releases.
+
+To keep the project clean, maintainable, and compatible across devices, please follow these guidelines when contributing.
 
 ---
 

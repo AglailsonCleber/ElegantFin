@@ -4,6 +4,8 @@ This is a Jellyfin add-on that allows you to customise My Media cover arts. This
 
 #### **Author:** [lscambo13](https://github.com/lscambo13)
 
+This copy ships with the [AglailsonCleber/ElegantFin](https://github.com/AglailsonCleber/ElegantFin) fork. Cover images load from this repository. The artwork, color blend, and 2:1 shape are unchanged. Library titles scale with the card and wrap to three lines. Paste the import below after the theme and before the Jellyfin Enhanced import. Full install steps are in the [README](README.md#como-instalar-no-jellyfin).
+
 <hr>
 
 ### 🖼️ Presets with previews: Modify these styles according to your own liking
@@ -161,7 +163,7 @@ This is a Jellyfin add-on that allows you to customise My Media cover arts. This
 
 ### 👇 How to enable this add-on?
 
-- Paste the following right after the main ElegantFin import in the Custom CSS code box:
+- Paste the following right after the theme import from this fork. Do not also import the theme from `lscambo13/ElegantFin`.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css");
@@ -239,20 +241,20 @@ Suppose you want to modify the Live TV cover art. You'll have to modify the vari
 <details>
   <summary><i>Detailed steps for server-side implementation</i></summary>
 
-> 1. Open Dashboard from Administration tab in Settings.
-> 2. Select General tab from the side bar.
-> 3. Scroll down to find Custom CSS code box under Branding section.
-> 4. Paste the custom css in Custom CSS code box.
-> 5. Click save
+> 1. Open Dashboard from the Administration section.
+> 2. On Jellyfin 10.11 or newer, open Branding in the side bar. On 10.10 or older, open General and find Branding.
+> 3. Scroll down to the Custom CSS box.
+> 4. Paste this add-on import after the ElegantFin theme import from this fork.
+> 5. Click save, then hard-refresh.
 
 </details>
 
 <details>
   <summary><i>Detailed steps for client-side implementation</i></summary>
 
-> 1. Open Display tab in Settings.
-> 2. Scroll down to find Custom CSS code box.
-> 3. Paste the custom css in Custom CSS code box.
-> 4. Click save.
+> 1. Open the Display tab in user Settings.
+> 2. Scroll down to the Custom CSS box.
+> 3. Paste this add-on import after the ElegantFin theme import from this fork.
+> 4. Click save, then hard-refresh.
 
 </details>

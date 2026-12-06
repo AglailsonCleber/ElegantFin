@@ -22,7 +22,8 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **ElegantFin:**
- - Version [e.g. 24.12.01]
+ - Version [e.g. Nightly on AglailsonCleber/ElegantFin, or 26.09.05]
+ - Import URL in Custom CSS [the jsDelivr link you pasted]
 
 **Jellyfin:**
  - Version: [e.g. 10.10.3]
