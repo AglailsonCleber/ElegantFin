@@ -104,7 +104,7 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 <b>Paste the following in Custom CSS code box:</b>
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
+@import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
 ```
 
 <details>
@@ -236,7 +236,7 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 > 
 > - ElegantFin does not support any plugins by default, so to to add external support for [this plugin](https://github.com/IAmParadox27/jellyfin-plugin-media-bar), copy and paste the following code right after the main import in Custom CSS box, click save and finally refresh your app/webpage.
 >   ```css
->   @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css");
+>   @import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css");
 >   ```
 > - To undo this change, simply remove this code block.
    
@@ -385,6 +385,17 @@ https://github.com/user-attachments/assets/bb7f3174-b703-4c98-a23c-e6bb4abba390
 > - To switch between these modes, go to `User Settings > Display > Theme` and select either **Dark** or **Light**.
 > - The "Theme" setting above is **not** to be confused with the "Server Dashboard Theme" in the Dashboard, which is **not supported**.
 > - Only the Light and Dark theme options are supported, and Jellyfin does not automatically switch between them, so you have to change it manually.
+
+</details>
+
+<details>
+  <summary><i>16. Keep Jellyfin Enhanced sections inside the page</i></summary>
+
+> - Paste this after the theme, and after Custom Media Covers if you use that add-on. It keeps TMDB reviews, Jellyseerr rows and Elsewhere inside the detail page, and keeps the play button above the poster rating tags.
+>   ```css
+>   @import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/jellyfin-enhanced-latest-min.css");
+>   ```
+> - To undo this change, remove this import.
 
 </details>
 

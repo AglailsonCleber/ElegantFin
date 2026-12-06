@@ -2,7 +2,7 @@
 
 /* Add-ons: Uncomment to enable */
 /* @import url(./assets/add-ons/media-bar-plugin-support-nightly.css); */
-/* @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css"); */
+/* @import url("https://cdn.jsdelivr.net/gh/AglailsonCleber/ElegantFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css"); */
 
 /* Inter Font Family */
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
@@ -56,10 +56,10 @@
     --defaultBorder: var(--borderWidth) solid var(--borderColor);
     --defaultLighterBorder: var(--borderWidth) solid var(--lighterBorderColor);
 
-    --sidePadding: 3.3%;
+    --sidePadding: max(3.3%, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
     --itemColumnGap: 1em;
 
-    --minEpisodeCardWidth: 26em;
+    --minEpisodeCardWidth: clamp(16em, 42cqi, 26em);
     --appBarHeight: 5em;
 
     --blurSmallest: blur(2px);
@@ -739,7 +739,7 @@ select {
         order: 1;
         grid-column: 1 / -1;
         height: max-content;
-        min-height: 15em;
+        min-height: 0;
         width: 100%;
         aspect-ratio: 16 / 9;
         box-sizing: border-box;
@@ -1095,32 +1095,19 @@ select {
 
 .card {
     --padding: 0.375em;
-    --effectiveWidth: calc(((100vw - (var(--padding) * 2)) - (var(--sidePadding) * 2)));
-    --cardWidth: calc(var(--effectiveWidth) / var(--cardCount) - var(--itemColumnGap));
+    --cardWidth: calc((100cqi - var(--itemColumnGap) * (var(--cardCount) - 1)) / var(--cardCount));
     width: var(--cardWidth) !important;
+    max-width: 100%;
     padding: var(--padding);
     transition: width 0.5s;
-    box-sizing: content-box;
-}
-
-/* this makes the cards bigger and center aligned on older browsers */
-@supports (aspect-ratio: 1 / 1) {
-    .card {
-        box-sizing: border-box;
-    }
+    box-sizing: border-box;
+    flex-shrink: 0;
 }
 
 .layout-mobile .card {
     --padding: 1px;
     scroll-snap-align: center;
     scroll-snap-stop: always;
-}
-
-/* this makes the card sizes smaller when phone is in landscape mode */
-@media (orientation: landscape) and (max-height: 40em) {
-    .layout-mobile .card {
-        --effectiveWidth: calc((65vw - (var(--sidePadding) * 2)));
-    }
 }
 
 #homeTab .overflowBackdropCard[data-positionticks],
@@ -1258,6 +1245,20 @@ select {
     padding-left: var(--sidePadding);
     scroll-snap-type: x proximity;
     scroll-padding-inline: var(--sidePadding);
+}
+
+.itemsContainer:not(.vertical-list),
+.emby-scroller,
+.scrollX {
+    box-sizing: border-box;
+    container-type: inline-size;
+    max-width: 100%;
+}
+
+.emby-scroller .itemsContainer,
+.scrollX .itemsContainer {
+    container-type: normal;
+    max-width: none;
 }
 
 .sectionTabs .scrollX {
@@ -1473,7 +1474,8 @@ body:not(.hide-scroll) > .videoPlayerContainer {
     left: 1em;
     top: 45vh;
     margin: auto 0%;
-    width: calc(100vw - 2em);
+    width: calc(100% - 2em);
+    max-width: calc(100% - 2em);
     max-height: 17vh;
     animation: animMoveUp 1s ease-out forwards;
 }
@@ -1658,14 +1660,20 @@ body:not(.hide-scroll) > .videoPlayerContainer {
 }
 
 .homeLibraryButton {
+    box-sizing: border-box;
+    flex: 1 1 calc(50% - var(--itemColumnGap));
     width: min(45%, 12rem);
-    min-width: 15%;
+    max-width: 12rem;
+    min-width: 0;
     margin: 0 !important;
 }
 
 @media (max-width: 50em) {
     .homeLibraryButton {
-        width: 47.6% !important;
+        flex: 1 1 calc(50% - var(--itemColumnGap));
+        width: auto !important;
+        max-width: 12rem;
+        min-width: 0;
     }
 }
 
@@ -1808,7 +1816,7 @@ html,
 }
 
 .lyricsLine {
-    font-size: 2em;
+    font-size: clamp(1.15rem, 4.5vw, 2em);
     color: var(--textColor);
     text-align: center;
     align-self: center;
@@ -2283,7 +2291,10 @@ progress + span {
 .dialog {
     backdrop-filter: var(--blurDefault);
     background-color: var(--drawerColor);
-    min-width: 11em;
+    min-width: min(11em, calc(100% - 2em));
+    max-width: calc(100% - 2em);
+    max-height: calc(100dvh - 2em);
+    overflow: auto;
 }
 
 [dir="ltr"] .emby-collapsible-button {
@@ -2966,7 +2977,7 @@ body:has(> .videoPlayerContainer) .MuiAppBar-root:empty {
 /* Support .tmdb-review-swipe-container for Jellyfin Enhanced 
  (https://github.com/n00bcodr/Jellyfin-Enhanced) */
 .tmdb-review-swipe-container {
-    max-width: 93vw;
+    max-width: 100%;
 }
 
 .detailPageContent {
@@ -3313,7 +3324,7 @@ body:has(> .videoPlayerContainer) .MuiAppBar-root:empty {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    max-width: 88vw;
+    max-width: 100%;
 }
 
 .dashboardSection .sectionTitleTextButton > .material-icons,
@@ -3342,9 +3353,10 @@ body:has(> .videoPlayerContainer) .MuiAppBar-root:empty {
 }
 
 [dir="ltr"] .upNextContainer {
-    margin: 2em;
+    margin: 1em;
     box-sizing: border-box;
-    max-width: 80vw;
+    max-width: calc(100% - 2em);
+    width: min(40em, calc(100% - 2em));
 }
 
 .upNextDialog-title {
@@ -3718,7 +3730,8 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
     border: var(--defaultBorder);
     background: var(--tableBodyColor);
     border-collapse: separate;
-    overflow: hidden;
+    max-width: 100%;
+    overflow: auto;
 }
 
 .detailTableHeaderCell {
@@ -3787,6 +3800,7 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 1em;
     overflow-y: auto;
     background:
@@ -3798,7 +3812,8 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 }
 
 #loginPage .padded-left.padded-right.padded-bottom-page {
-    width: 28em;
+    width: min(28em, 100%);
+    max-width: 100%;
     background: rgba(30, 40, 54, 0.7);
     padding: 2em 2em 1em 2em !important;
     border-radius: var(--largerRadius);
@@ -3813,7 +3828,7 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 }
 
 #loginPage .padded-left.padded-right.padded-bottom-page:has(.visualLoginForm:not(.hide)) {
-    width: 40em;
+    width: min(40em, 100%);
 }
 
 #divUsers .squareCard {
@@ -4394,3 +4409,78 @@ for extended styling, use the add-on */
 }
 
 /* basic styling for the Media Bar Plugin - end */
+
+#itemDetailPage .detailSection > * {
+    min-width: 0;
+}
+
+#itemDetailPage .readOnlyContent {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.sectionTitleTextButton {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.nameContainer > h1.itemName,
+.nameContainer > h1.parentName,
+.nameContainer > h1.parentNameLast,
+.layout-mobile .nameContainer > h1.itemName,
+.layout-mobile .nameContainer > h1.parentName,
+.layout-mobile .nameContainer > h1.parentNameLast {
+    font-size: clamp(1.75rem, 4vw, 4em);
+}
+
+@media (max-width: 70em) {
+    #itemDetailPage .detailSection {
+        grid-template-columns: 1fr;
+    }
+
+    #itemDetailPage .detailSection > * {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 50em) {
+    .mainDetailButtons,
+    [dir="ltr"] .mainDetailButtons,
+    .layout-desktop .mainDetailButtons {
+        flex-wrap: wrap;
+    }
+
+    .btnPlay.detailButton {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 40em) {
+    .serverInfo > :nth-child(n) {
+        flex: 1 1 100%;
+        text-align: start;
+    }
+}
+
+@media (max-width: 75em) {
+    .sectionTabs {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .headerLeft .pageTitle {
+        max-width: 40vw;
+    }
+}
+
+@media (max-height: 40em) {
+    .detailLogo {
+        height: 18vh;
+    }
+
+    .layout-desktop .itemBackdrop {
+        height: 50vh;
+    }
+}
